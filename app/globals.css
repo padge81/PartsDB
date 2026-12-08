@@ -276,6 +276,11 @@ a.hub-card:hover { border-color:#c6a58d; box-shadow:0 8px 24px #102b3f0d; }
 
 .bom-part-copy { grid-template-columns:40px minmax(0,1fr); align-items:center; column-gap:12px; }
 .bom-part-text { min-width:0; display:grid; gap:4px; }
+.bom-workspace .workspace-heading { flex-wrap:wrap; align-items:flex-start; }
+.bom-workspace .workspace-heading>div:first-child { flex:1 1 340px; }
+.bom-workspace .heading-actions { flex-wrap:wrap; }
+@media (max-width:900px) { .bom-row>.bom-part-copy { grid-column:1/-1; } }
+@media (max-width:560px) { .bom-workspace .workspace-heading>div:first-child { flex-basis:auto; }.bom-workspace .heading-actions { width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }.bom-workspace .heading-actions .button { min-width:0; width:100%; }.bom-row input[type=number] { min-height:44px; font-size:16px; } }
 .bom-part-copy .part-thumbnail { width:40px; height:40px; display:grid; place-items:center; border-radius:8px; overflow:hidden; background:#e9f0f3; color:var(--navy-2); }
 
 /* Keep primary and module navigation together, including their wrapped mobile heights. */
