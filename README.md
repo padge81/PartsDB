@@ -6,7 +6,7 @@ A technician workspace for parts, machines and workshop knowledge: approved orde
 
 | Component | Revision |
 | --- | --- |
-| Application | `0.36.1` |
+| Application | `0.37.0` |
 | Database | `0.16.0` |
 
 PartsDB uses semantic revisions: major revisions represent incompatible architectural changes, minor revisions represent new features or schema capabilities, and patch revisions represent compatible fixes. Every release must update the application revision, database revision when the schema changes, and this README.
@@ -46,6 +46,12 @@ Sign in opens **Home**, with separate **Parts**, **Machines** and **Workshop** l
 - Existing `/dashboard` search bookmarks remain valid. Existing `/workshop?log=...` links redirect to the matching repair in `/workshop/logs`.
 
 ## Updates
+
+### `0.37.0` / database `0.16.0` — 8 December 2026
+
+- BOM exports now offer Excel and PDF with the main catalogue picture for each part: contained thumbnails plus a Photos sheet or larger-picture appendix, with internal navigation. Pictures are embedded for offline use; quantities, part numbers (including leading zeros), preferred supplier, supply type, compatible machines and line notes are retained. CSV remains available as a text-only option. Photo downloads use the signed-in user's existing storage permissions; a failed picture download stops the export with a retry message rather than silently omitting pictures.
+- Mobile BOM quantities can be cleared while typing a replacement. Valid whole numbers update the cart immediately; leaving an empty or invalid entry restores the last valid quantity. Export preparation uses a fixed snapshot and prevents simultaneous exports or local edits while pictures are being prepared.
+- Added lazy-loaded ExcelJS for `.xlsx` generation. No database migration; existing BOM carts, catalogue data, guides and backups are unchanged.
 
 ### `0.36.1` / database `0.16.0` — 6 November 2026
 
